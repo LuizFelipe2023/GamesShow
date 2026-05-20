@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GamesShow</title>
+    
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GamesShow.styles.css" asp-append-version="true" />
+</head>
+
+<body class="bg-light bg-opacity-50 d-flex flex-column min-vh-100">
+    <header>
+       
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom border-secondary border-opacity-25 shadow-sm mb-4 py-3">
+            <div class="container">
+             
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-white" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-dpad-fill text-primary"></i> GamesShow
+                </a>
+                
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                   
+                    <ul class="navbar-nav flex-grow-1 gap-1 mt-2 mt-sm-0">
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-2 d-flex align-items-center gap-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active bg-primary bg-opacity-10 text-primary" : "")" 
+                               asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-2 d-flex align-items-center gap-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Genre" ? "active bg-primary bg-opacity-10 text-primary" : "")" 
+                               asp-area="" asp-controller="Genre" asp-action="Index">
+                                <i class="bi bi-tags"></i> Gêneros
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-2 d-flex align-items-center gap-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Game" ? "active bg-primary bg-opacity-10 text-primary" : "")" 
+                               asp-area="" asp-controller="Game" asp-action="Index">
+                                <i class="bi bi-controller"></i> Games
+                            </a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link px-3 small opacity-75 @(ViewContext.RouteData.Values["Action"]?.ToString() == "Privacy" ? "active" : "")" 
+                               asp-area="" asp-controller="Home" asp-action="Privacy">
+                                <i class="bi bi-shield-lock"></i> Privacidade
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-white py-3 mt-auto shadow-sm">
+        <div class="container">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+                <span>&copy; 2026 - <strong class="text-dark">GamesShow</strong>. Todos os direitos reservados.</span>
+                <div class="d-flex gap-3">
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-muted text-decoration-none hover-primary">Política de Privacidade</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

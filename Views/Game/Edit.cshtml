@@ -1,0 +1,110 @@
+@model GamesShow.Models.Game
+
+@{
+    ViewData["Title"] = "Editar Game";
+    var selectedGenres = ViewBag.SelectedGenres as List<int> ?? new List<int>();
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-xl-9 col-lg-10">
+        
+        <!-- Link sutil de voltar -->
+        <div class="mb-3">
+            <a asp-action="Index" class="text-muted text-decoration-none d-inline-flex align-items-center gap-1 small">
+                <i class="bi bi-arrow-left"></i> Voltar para a listagem
+            </a>
+        </div>
+
+        <!-- Card Moderno e Amplo -->
+        <div class="card border-0 shadow-sm rounded-4 p-2">
+            <div class="card-body">
+                
+                <!-- Cabeçalho do Card Fluido -->
+                <div class="mb-4 pb-2 border-bottom">
+                    <h3 class="fw-bold text-dark m-0">Editar Game</h3>
+                    <p class="text-muted small m-0">Atualize as informações e os vínculos do jogo <span class="fw-semibold text-primary">#@Model.Id</span></p>
+                </div>
+
+                <!-- Resumo de Validação Customizado -->
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" class="alert alert-danger border-0 rounded-3 shadow-sm small mb-4">
+                        <i class="bi bi-exclamation-circle-fill me-2"></i> Por favor, corrija os erros listados abaixo.
+                    </div>
+                }
+
+                <form asp-action="Update" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-4">
+                        <!-- Coluna da Esquerda: Informações Básicas -->
+                        <div class="col-md-7">
+                            <div class="mb-3">
+                                <label asp-for="Title" class="form-label fw-semibold text-secondary small">Título do Game</label>
+                                <input asp-for="Title" class="form-control border-2 bg-light bg-opacity-50 fs-6 rounded-3 text-dark" placeholder="Ex: The Witcher 3" autocomplete="off" />
+                                <span asp-validation-for="Title" class="text-danger form-text d-block mt-1"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="ReleaseDate" class="form-label fw-semibold text-secondary small">Data de Lançamento</label>
+                                <input asp-for="ReleaseDate" type="date" class="form-control border-2 bg-light bg-opacity-50 fs-6 rounded-3 text-dark" />
+                                <span asp-validation-for="ReleaseDate" class="text-danger form-text d-block mt-1"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Description" class="form-label fw-semibold text-secondary small">Descrição / Sinopse</label>
+                                <textarea asp-for="Description" rows="4" class="form-control border-2 bg-light bg-opacity-50 fs-6 rounded-3 text-dark" placeholder="Conte um pouco sobre a história ou mecânicas do jogo..."></textarea>
+                                <span asp-validation-for="Description" class="text-danger form-text d-block mt-1"></span>
+                            </div>
+                        </div>
+
+                        <!-- Coluna da Direita: Seleção de Gêneros -->
+                        <div class="col-md-5">
+                            <label class="form-label fw-semibold text-secondary small mb-2 d-flex align-items-center gap-1">
+                                <i class="bi bi-tags"></i> Gêneros Vinculados
+                            </label>
+                            
+                            <!-- Container organizado para a lista de checkboxes -->
+                            <div class="bg-light bg-opacity-50 border border-2 rounded-3 p-3" style="max-height: 295px; overflow-y: auto;">
+                                <div class="row row-cols-1 row-cols-sm-2 g-2">
+                                    @foreach (var genre in ViewBag.Genres)
+                                    {
+                                        var isChecked = selectedGenres.Contains(int.Parse(genre.Value));
+                                        
+                                        <div class="col">
+                                            <div class="form-check custom-checkbox py-1">
+                                                <input type="checkbox" 
+                                                       name="genreIds" 
+                                                       value="@genre.Value" 
+                                                       id="genre_@genre.Value"
+                                                       class="form-check-input border-secondary-subtle" 
+                                                       checked="@isChecked" />
+                                                <label class="form-check-label text-dark small fw-medium user-select-none" for="genre_@genre.Value">
+                                                    @genre.Text
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <small class="text-muted d-block mt-2">Você pode selecionar múltiplas opções.</small>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé de Ações do Formulário -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-light border px-4 rounded-3 text-secondary fw-medium fs-6">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-warning px-4 rounded-3 text-dark fw-medium fs-6 shadow-sm d-flex align-items-center gap-2">
+                            <i class="bi bi-arrow-clockwise"></i> Salvar Alterações
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

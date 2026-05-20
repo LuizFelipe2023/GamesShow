@@ -1,0 +1,54 @@
+@model GamesShow.Models.Genre
+
+@{
+    ViewData["Title"] = "Editar Gênero";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        
+        <div class="mb-3">
+            <a asp-action="Index" class="text-muted text-decoration-none d-inline-flex align-items-center gap-1 small">
+                <i class="bi bi-arrow-left"></i> Voltar para a listagem
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-3">
+            <div class="card-body">
+                
+                <div class="mb-4">
+                    <h3 class="fw-bold text-dark m-0">Editar Gênero</h3>
+                    <p class="text-muted small m-0">Editando o registro <span class="fw-semibold text-primary">#@Model.Id</span></p>
+                </div>
+
+                <form asp-action="Update" method="post">
+
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <div class="mb-4">
+                        <label asp-for="Name" class="form-label fw-semibold text-secondary small">
+                            Nome do Gênero
+                        </label>
+                        <input asp-for="Name" 
+                               class="form-control form-control-lg border-2 bg-light bg-opacity-50 fs-6 rounded-3 text-dark" 
+                               placeholder="Ex: RPG, Ação, Plataforma..." 
+                               autocomplete="off" />
+                        
+                        <div class="form-text text-danger mt-1">
+                            <span asp-validation-for="Name"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg text-dark rounded-3 fs-6 fw-medium py-2-5 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-arrow-clockwise"></i> Atualizar Gênero
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

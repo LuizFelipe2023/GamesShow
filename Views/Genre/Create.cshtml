@@ -1,0 +1,58 @@
+@model GamesShow.Models.Genre
+
+@{
+    ViewData["Title"] = "Criar Gênero";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        
+        <!-- Botão sutil de voltar fixado acima do formulário (Melhor UX) -->
+        <div class="mb-3">
+            <a asp-action="Index" class="text-muted text-decoration-none d-inline-flex align-items-center gap-1 small">
+                <i class="bi bi-arrow-left"></i> Voltar para a listagem
+            </a>
+        </div>
+
+        <!-- Card Moderno e Minimalista -->
+        <div class="card border-0 shadow-sm rounded-4 p-3">
+            <div class="card-body">
+                
+                <!-- Título Interno Fluido -->
+                <div class="mb-4">
+                    <h3 class="fw-bold text-dark m-0">Novo Gênero</h3>
+                    <p class="text-muted small m-0">Cadastre uma nova categoria para os seus jogos.</p>
+                </div>
+
+                <form asp-action="Store" method="post">
+                    
+                    <!-- Input com melhor espaçamento e feedback visual -->
+                    <div class="mb-4">
+                        <label asp-for="Name" class="form-label fw-semibold text-secondary small">
+                            Nome do Gênero
+                        </label>
+                        <input asp-for="Name" 
+                               class="form-control form-control-lg border-2 bg-light bg-opacity-50 fs-6 rounded-3 text-dark" 
+                               placeholder="Ex: RPG, Ação, Plataforma..." 
+                               autocomplete="off" />
+                        
+                        <!-- Mensagem de Validação customizada do Bootstrap -->
+                        <div class="form-text text-danger mt-1">
+                            <span asp-validation-for="Name"></span>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação na base do Card -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-3 fs-6 fw-medium py-2-5 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-check-lg"></i> Salvar Gênero
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
