@@ -4,68 +4,84 @@
     ViewData["Title"] = "Gêneros";
 }
 
+<!-- Link para o mesmo arquivo CSS para reaproveitar as variáveis neon -->
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success border-0 shadow-sm rounded-3 d-flex align-items-center justify-content-between p-3 mb-4 alert-dismissible fade show" role="alert">
-        <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-check-circle-fill text-success fs-4"></i>
-            <div class="text-success-emphasis fw-medium">@TempData["SuccessMessage"]</div>
+<div class="container py-4">
+
+    <!-- Mensagem de Sucesso Estilizada -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert border-0 shadow-sm d-flex align-items-center justify-content-between p-3 mb-4 alert-dismissible fade show text-white" 
+             role="alert" 
+             style="background: rgba(25, 135, 84, 0.2); border: 1px solid rgba(25, 135, 84, 0.4) !important; backdrop-filter: blur(10px);">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                <div class="fw-medium">@TempData["SuccessMessage"]</div>
+            </div>
+            <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
-        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-}
+    }
 
-<div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
-    <div>
-        <h1 class="fw-bold text-dark m-0">Gêneros</h1>
-        <p class="text-muted m-0 fs-6">Gerencie as categorias dos jogos</p>
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3" style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+        <div>
+            <h1 class="fw-bold m-0 text-white" style="letter-spacing: 1px;">GÊNEROS</h1>
+            <p class="text-white m-0 fs-6">Gerencie as categorias dos seus jogos</p>
+        </div>
+        
+        <a asp-action="Create" class="btn-login text-decoration-none px-4 py-2 fs-6" style="width: auto; border-radius: 50px;">
+            <i class="bi bi-plus-lg"></i> Novo Gênero
+        </a>
     </div>
-    <a asp-action="Create" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm d-flex align-items-center gap-2">
-        <i class="bi bi-plus-lg"></i> Novo Gênero
-    </a>
-</div>
 
-<div class="card border-0 shadow-sm rounded-3 overflow-hidden">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead class="table-light text-secondary border-bottom">
-                <tr>
-                    <th class="ps-4" width="100">ID</th>
-                    <th>Nome do Gênero</th>
-                    <th class="pe-4 text-end" width="200">Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var genre in Model)
-                {
-                    <tr>
-                        <td class="ps-4 fw-semibold text-muted">#@genre.Id</td>
-                        
-                        <td>
-                            <!-- Um badge leve para o nome do gênero ficar alinhado ao ecossistema -->
-                            <span class="badge bg-dark bg-opacity-10 text-dark border border-dark-subtle px-3 py-2 fs-6 rounded-2 fw-semibold">
-                                @genre.Name
-                            </span>
-                        </td>
-                        
-                        <td class="pe-4 text-end">
-                            <div class="btn-group gap-2">
-                                <a asp-action="Edit" asp-route-id="@genre.Id" 
-                                   class="btn btn-outline-warning btn-sm rounded-2 d-inline-flex align-items-center gap-1 px-3" 
-                                   title="Editar">
-                                    <i class="bi bi-pencil-square"></i> Editar
-                                </a>
-                                <a asp-action="Delete" asp-route-id="@genre.Id" 
-                                   class="btn btn-outline-danger btn-sm rounded-2 d-inline-flex align-items-center gap-1 px-3" 
-                                   title="Deletar">
-                                    <i class="bi bi-trash"></i> Deletar
-                                </a>
-                            </div>
-                        </td>
+
+    <div class="login-card p-0 overflow-hidden" style="max-width: 100%; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0 text-white" style="--bs-table-bg: transparent; --bs-table-hover-bg: rgba(255, 255, 255, 0.03);">
+                <thead>
+                    <tr style="border-bottom: 2px solid rgba(138, 43, 226, 0.3);">
+                        <th class="ps-4 py-3 text-white fw-bold" width="120">ID</th>
+                        <th class="py-3 text-white fw-bold">NOME DO GÊNERO</th>
+                        <th class="pe-4 py-3 text-end text-white fw-bold" width="250">AÇÕES</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var genre in Model)
+                    {
+                        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                           
+                            <td class="ps-4 fw-bold" style="color: var(--accent-color);">
+                                #@genre.Id
+                            </td>
+                            
+                            <td>
+                                <span class="badge border px-3 py-2 fs-6 rounded-3 fw-semibold text-white" 
+                                      style="background: rgba(138, 43, 226, 0.15); border-color: rgba(138, 43, 226, 0.4) !important; letter-spacing: 0.5px;">
+                                    @genre.Name
+                                </span>
+                            </td>
+                            
+                            <td class="pe-4 text-end">
+                                <div class="btn-group gap-2">
+                                    <a asp-action="Edit" asp-route-id="@genre.Id" 
+                                       class="btn btn-sm rounded-2 d-inline-flex align-items-center gap-1 px-3 fw-medium" 
+                                       style="color: #ffca28; border: 1px solid rgba(255, 202, 40, 0.4); background: rgba(255, 202, 40, 0.05);"
+                                       title="Editar">
+                                        <i class="bi bi-pencil-square"></i> Editar
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@genre.Id" 
+                                       class="btn btn-sm rounded-2 d-inline-flex align-items-center gap-1 px-3 fw-medium" 
+                                       style="color: var(--danger-color); border: 1px solid rgba(255, 74, 90, 0.4); background: rgba(255, 74, 90, 0.05);"
+                                       title="Deletar">
+                                        <i class="bi bi-trash"></i> Deletar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
+
 </div>

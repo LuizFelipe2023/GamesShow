@@ -4,47 +4,62 @@
     ViewData["Title"] = "Deletar Gênero";
 }
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-5">
+<!-- Link para o mesmo arquivo CSS das variáveis de cor -->
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
 
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+<div class="row justify-content-center align-items-center d-flex mb-5" style="min-height: 80vh;">
+    <div class="col-md-5 col-lg-4">
+
+     
+        <div class="login-card p-0 overflow-hidden" style="border: 1px solid rgba(255, 74, 90, 0.2); box-shadow: 0 20px 40px rgba(255, 74, 90, 0.1);">
             
-            <div class="bg-danger bg-opacity-10 py-2 px-4 border-bottom border-danger-subtle">
-                <span class="text-danger fw-semibold small d-flex align-items-center gap-2">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Ação Irreversível
+         
+            <div class="py-2 px-4 border-bottom" style="background: rgba(255, 74, 90, 0.1); border-color: rgba(255, 74, 90, 0.2) !important;">
+                <span class="fw-semibold small d-flex align-items-center gap-2" style="color: var(--danger-color); letter-spacing: 0.5px;">
+                    <i class="bi bi-exclamation-triangle-fill"></i> AÇÃO IRREVERSÍVEL
                 </span>
             </div>
 
             <div class="card-body p-4 text-center">
                 
-                <div class="text-danger mb-3">
+              
+                <div class="mb-3" style="color: var(--danger-color); filter: drop-shadow(0 0 10px rgba(255, 74, 90, 0.4));">
                     <i class="bi bi-trash3 fs-1"></i>
                 </div>
 
-                <h3 class="fw-bold text-dark mb-2">Excluir Gênero?</h3>
-                <p class="text-muted mb-4 px-2">
+                <h3 class="fw-bold text-white mb-2" style="letter-spacing: 0.5px;">Excluir Gênero?</h3>
+                
+                <p class="text-muted mb-4 px-2 fs-6">
                     Você está prestes a deletar permanentemente o gênero 
-                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle fs-6 rounded-pill px-3 py-1.5 mt-2 d-inline-block fw-bold">
+                    <span class="badge border fs-6 rounded-3 px-3 py-1.5 mt-2 d-inline-block fw-bold text-white" 
+                          style="background: rgba(255, 74, 90, 0.15); border-color: rgba(255, 74, 90, 0.4) !important;">
                         @Model.Name
-                    </span>.
+                    </span>
                 </p>
 
-                <div class="alert alert-warning border-0 small rounded-3 mb-4 text-start d-flex gap-2">
+               
+                <div class="alert border-0 small rounded-3 mb-4 text-start d-flex gap-2 text-white" 
+                     style="background: rgba(255, 193, 7, 0.1); border: 1px solid rgba(255, 193, 7, 0.25) !important;">
                     <i class="bi bi-info-circle-fill text-warning fs-5"></i>
-                    <span>Nota: Certifique-se de que nenhum jogo dependa deste gênero antes de prosseguir.</span>
+                    <span style="color: #ffe082;">Nota: Certifique-se de que nenhum jogo dependa deste gênero antes de prosseguir.</span>
                 </div>
 
+             
                 <form asp-action="Delete" method="post">
                     <input type="hidden" asp-for="Id" />
 
                     <div class="row g-2">
                         <div class="col-6">
-                            <a asp-action="Index" class="btn btn-light btn-lg w-100 rounded-3 fs-6 fw-medium text-secondary border py-2.5">
+                            <a asp-action="Index" class="btn btn-outline-secondary w-100 rounded-3 fs-6 fw-medium py-2.5 text-decoration-none" 
+                               style="color: var(--text-muted); border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.02);">
                                 Cancelar
                             </a>
                         </div>
+                        
                         <div class="col-6">
-                            <button type="submit" class="btn btn-danger btn-lg w-100 rounded-3 fs-6 fw-medium py-2.5 shadow-sm d-flex align-items-center justify-content-center gap-2">
+                            <button type="submit" class="btn-login w-100 fs-6 py-2.5" 
+                                    style="background: linear-gradient(45deg, var(--danger-color), #d32f2f); box-shadow: 0 4px 15px rgba(255, 74, 90, 0.3);">
                                 <i class="bi bi-trash"></i> Sim, Deletar
                             </button>
                         </div>

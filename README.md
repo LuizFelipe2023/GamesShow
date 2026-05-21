@@ -1,13 +1,7 @@
+
 # 🎮 GamesShow
 
-Sistema simples desenvolvido com ASP.NET Core MVC utilizando:
-
-* ASP.NET Core MVC
-* Entity Framework Core
-* SQLite
-* Razor Views
-* Bootstrap
-* Arquitetura em camadas (Controller + Service + Data)
+Sistema desenvolvido com ASP.NET Core MVC para gerenciamento de jogos e gêneros, agora com **autenticação e autorização via ASP.NET Core Identity**.
 
 ---
 
@@ -16,39 +10,68 @@ Sistema simples desenvolvido com ASP.NET Core MVC utilizando:
 * C#
 * ASP.NET Core MVC
 * Entity Framework Core
+* ASP.NET Core Identity
 * SQLite
 * Bootstrap 5
-* Razor
+* Razor Views
 
 ---
 
 # 📂 Estrutura do Projeto
 
-```text id="read1"
+```text
 Controllers/
 Models/
+ViewModels/
 Views/
 Services/
 Data/
 Migrations/
 wwwroot/
-```
+````
+
+---
+
+# 🔐 Autenticação e Autorização
+
+O sistema agora conta com:
+
+## ✔ Autenticação
+
+* Login de usuários
+* Registro de conta
+* Logout
+* Cookies de autenticação (Identity)
+
+## ✔ Autorização
+
+* Proteção de rotas com `[Authorize]`
+* Acesso restrito a páginas do sistema
+* Controle de acesso baseado em usuário logado
 
 ---
 
 # 🧠 Funcionalidades
 
-## Genres
+## 👤 Account
+
+* Registro de usuário
+* Login
+* Logout
+
+## 🎮 Games
+
+* CRUD de jogos
+* Relacionamento many-to-many com gêneros
+* Acesso protegido (login obrigatório)
+
+## 🏷️ Genres
 
 * Criar gênero
 * Editar gênero
 * Listar gêneros
 * Excluir gênero
-
-## Games
-
-* CRUD de jogos
-* Relacionamento many-to-many com gêneros
+* Acesso protegido (login obrigatório)
 
 ---
 
@@ -56,13 +79,13 @@ wwwroot/
 
 ## Clonar projeto
 
-```bash id="read2"
+```bash
 git clone <repo-url>
 ```
 
 Entrar na pasta:
 
-```bash id="read3"
+```bash
 cd GamesShow
 ```
 
@@ -70,7 +93,7 @@ cd GamesShow
 
 # 📦 Instalar dependências
 
-```bash id="read4"
+```bash
 dotnet restore
 ```
 
@@ -78,7 +101,7 @@ dotnet restore
 
 # 🗄️ Criar banco
 
-```bash id="read5"
+```bash
 dotnet ef database update
 ```
 
@@ -86,7 +109,7 @@ dotnet ef database update
 
 # ▶️ Rodar aplicação
 
-```bash id="read6"
+```bash
 dotnet watch run
 ```
 
@@ -96,37 +119,37 @@ dotnet watch run
 
 Criar migration:
 
-```bash id="read7"
+```bash
 dotnet ef migrations add NomeMigration
 ```
 
 Atualizar banco:
 
-```bash id="read8"
+```bash
 dotnet ef database update
 ```
 
 Rollback:
 
-```bash id="read9"
+```bash
 dotnet ef database update NomeMigration
 ```
 
 Remover migration:
 
-```bash id="read10"
+```bash
 dotnet ef migrations remove
 ```
 
 ---
 
-# 🎨 Bootstrap
+# 🎨 Frontend
 
-O projeto utiliza Bootstrap para estilização das views Razor.
+O projeto utiliza Bootstrap 5 para estilização das Razor Views, com interface moderna inspirada em UI de sistemas SaaS e dashboards.
 
-Importado em:
+Layout base em:
 
-```text id="read11"
+```text
 Views/Shared/_Layout.cshtml
 ```
 
@@ -136,14 +159,14 @@ Views/Shared/_Layout.cshtml
 
 Fluxo da aplicação:
 
-```text id="read12"
+```text
 View
  ↓
 Controller
  ↓
 Service
  ↓
-Entity Framework
+Entity Framework Core
  ↓
 SQLite
 ```
@@ -155,10 +178,13 @@ SQLite
 * Separação de responsabilidades
 * Controllers enxutos
 * Services para lógica de negócio
-* Models com validação
+* ViewModels para UI
+* Dependency Injection
 * Async/Await
 * Entity Framework Core
-* Dependency Injection
+* Migrations
+* Autenticação com Identity
+* Autorização com [Authorize]
 
 ---
 
@@ -168,15 +194,17 @@ Projeto criado para praticar:
 
 * ASP.NET Core MVC
 * CRUD completo
-* Entity Framework
-* Relacionamentos
+* Entity Framework Core
+* Relacionamentos many-to-many
 * Razor Views
-* Bootstrap
+* Bootstrap 5
 * Migrations
-* Arquitetura web em .NET
+* Autenticação e autorização (Identity)
+* Arquitetura em camadas
 
 ---
 
 # 👨‍💻 Autor
 
 Luiz Felipe Frois Neves
+

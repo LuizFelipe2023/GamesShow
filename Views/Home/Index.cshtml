@@ -1,8 +1,94 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="login-wrapper d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+
+    <div class="login-card text-center p-5" style="max-width: 900px; width: 100%;">
+
+       
+        <div class="login-header mb-4">
+
+            <h1 class="fw-bold">
+                GAMES<span>SHOW</span>
+            </h1>
+
+            <p class="text-muted mt-2">
+                Seu painel de controle de jogos e gêneros
+            </p>
+
+        </div>
+
+       
+        <div class="row g-4">
+
+         
+            <div class="col-md-4">
+
+                <div class="p-4 rounded-4 bg-dark bg-opacity-50 text-white h-100 shadow-sm">
+
+                    <i class="bi bi-controller fs-1 text-primary"></i>
+
+                    <h4 class="fw-bold mt-3">Games</h4>
+
+                    <p class="small text-white-50">
+                        Gerencie todos os jogos cadastrados
+                    </p>
+
+                    <a asp-controller="Game" asp-action="Index"
+                       class="btn btn-primary w-100 rounded-pill mt-2">
+                        Acessar
+                    </a>
+
+                </div>
+
+            </div>
+
+          
+            <div class="col-md-4">
+
+                <div class="p-4 rounded-4 bg-dark bg-opacity-50 text-white h-100 shadow-sm">
+
+                    <i class="bi bi-tags fs-1 text-success"></i>
+
+                    <h4 class="fw-bold mt-3">Gêneros</h4>
+
+                    <p class="small text-white-50">
+                        Organize categorias dos jogos
+                    </p>
+
+                    <a asp-controller="Genre" asp-action="Index"
+                       class="btn btn-success w-100 rounded-pill mt-2">
+                        Acessar
+                    </a>
+
+                </div>
+
+            </div>
+
+           
+            <div class="col-md-4">
+
+                <div class="p-4 rounded-4 bg-dark bg-opacity-50 text-white h-100 shadow-sm">
+
+                    <i class="bi bi-shield-lock fs-1 text-danger"></i>
+
+                    <h4 class="fw-bold mt-3">Sistema</h4>
+
+                    <p class="small text-white-50">
+                        Autenticação via Identity ativa
+                    </p>
+
+                    <span class="badge bg-danger bg-opacity-25 text-danger px-3 py-2 rounded-pill">
+                        Protegido
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

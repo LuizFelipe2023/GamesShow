@@ -4,50 +4,57 @@
     ViewData["Title"] = "Editar Gênero";
 }
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-5">
+<!-- Link para o mesmo arquivo CSS para carregar as variáveis de cor e fontes -->
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+
+<!-- Centralização total na vertical e horizontal usando Flexbox -->
+<div class="row justify-content-center align-items-center d-flex" style="min-height: 75vh;">
+    <div class="col-md-5 col-lg-4">
         
+        <!-- Botão sutil de voltar estilizado para fundo escuro -->
         <div class="mb-3">
-            <a asp-action="Index" class="text-muted text-decoration-none d-inline-flex align-items-center gap-1 small">
+            <a asp-action="Index" class="text-decoration-none d-inline-flex align-items-center gap-1 small" style="color: var(--text-muted);">
                 <i class="bi bi-arrow-left"></i> Voltar para a listagem
             </a>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4 p-3">
-            <div class="card-body">
+        <!-- Card Reutilizado do Login (Glassmorphism + Dark) -->
+        <div class="login-card p-4">
+            
+            <!-- Título Interno Fluido com Destaque Amarelo no ID -->
+            <div class="mb-4">
+                <h3 class="fw-bold m-0 text-white">Editar Gênero</h3>
+                <p class="text-muted small m-0">
+                    Editando o registro <span class="fw-bold" style="color: #ffca28;">#@Model.Id</span>
+                </p>
+            </div>
+
+            <form asp-action="Update" method="post">
+
+                <input type="hidden" asp-for="Id" />
                 
-                <div class="mb-4">
-                    <h3 class="fw-bold text-dark m-0">Editar Gênero</h3>
-                    <p class="text-muted small m-0">Editando o registro <span class="fw-semibold text-primary">#@Model.Id</span></p>
+                <!-- Input estilizado como o de login (fundo escuro, borda interativa) -->
+                <div class="input-group-custom mb-4">
+                    <label asp-for="Name">
+                        <i class="bi bi-controller"></i> Nome do Gênero
+                    </label>
+                    <input asp-for="Name" 
+                           placeholder="Ex: RPG, Ação, Plataforma..." 
+                           autocomplete="off" />
+                    
+                    <!-- Validação nativa vermelha -->
+                    <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
-                <form asp-action="Update" method="post">
+                <!-- Botão de Ação usando a paleta amarela de aviso/edição -->
+                <div class="d-grid">
+                    <button type="submit" class="btn-login" style="background: linear-gradient(45deg, #ffb300, #ff8f00); box-shadow: 0 4px 15px rgba(255, 143, 0, 0.3);">
+                        ATUALIZAR GÊNERO <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
 
-                    <input type="hidden" asp-for="Id" />
-                    
-                    <div class="mb-4">
-                        <label asp-for="Name" class="form-label fw-semibold text-secondary small">
-                            Nome do Gênero
-                        </label>
-                        <input asp-for="Name" 
-                               class="form-control form-control-lg border-2 bg-light bg-opacity-50 fs-6 rounded-3 text-dark" 
-                               placeholder="Ex: RPG, Ação, Plataforma..." 
-                               autocomplete="off" />
-                        
-                        <div class="form-text text-danger mt-1">
-                            <span asp-validation-for="Name"></span>
-                        </div>
-                    </div>
+            </form>
 
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-warning btn-lg text-dark rounded-3 fs-6 fw-medium py-2-5 shadow-sm d-flex align-items-center justify-content-center gap-2">
-                            <i class="bi bi-arrow-clockwise"></i> Atualizar Gênero
-                        </button>
-                    </div>
-
-                </form>
-
-            </div>
         </div>
 
     </div>

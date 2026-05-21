@@ -1,9 +1,10 @@
 using GamesShow.Models;
 using GamesShow.Services;
 using Microsoft.AspNetCore.Mvc;
-
 namespace GamesShow.Controllers;
 
+using Microsoft.AspNetCore.Authorization;
+[Authorize]
 public class GenreController : Controller
 {
     private readonly GenreService _service;

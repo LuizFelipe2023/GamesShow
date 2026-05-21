@@ -4,102 +4,83 @@
     ViewData["Title"] = "Novo Game";
 }
 
-<div class="row justify-content-center mt-4 mb-5">
-    <div class="col-md-8 col-lg-7">
+<link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
 
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+<div class="row justify-content-center align-items-center d-flex" style="min-height: 75vh;">
+    <div class="col-md-7 col-lg-5 py-4">
+        
+        <div class="mb-3">
+            <a asp-action="Index" class="text-decoration-none d-inline-flex align-items-center gap-1 small" style="color: var(--text-muted);">
+                <i class="bi bi-arrow-left"></i> Voltar para a listagem
+            </a>
+        </div>
+
+        <div class="login-card p-4">
             
-            <div class="card-header bg-dark bg-opacity-10 py-3 px-4 border-bottom border-light-subtle">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-controller fs-4 text-primary"></i>
-                    <h4 class="fw-bold m-0 text-dark">Cadastrar Novo Game</h4>
+            <div class="mb-4">
+                <h3 class="fw-bold m-0 text-white">Novo Game</h3>
+                <p class="text-muted small m-0">Cadastre um novo título na sua coleção.</p>
+            </div>
+
+            <form asp-action="Store" method="post" autocomplete="off">
+                
+                <!-- Título do Jogo -->
+                <div class="input-group-custom mb-3">
+                    <label asp-for="Title">
+                        <i class="bi bi-bookmark-fill"></i> Título do Jogo
+                    </label>
+                    <input asp-for="Title" placeholder="Ex: Elden Ring, The Witcher 3..." />
+                    <span asp-validation-for="Title" class="text-danger"></span>
                 </div>
-            </div>
 
-            <div class="card-body p-4">
-                <form asp-action="Store" method="post" autocomplete="off">
+                <!-- Data de Lançamento -->
+                <div class="input-group-custom mb-3">
+                    <label asp-for="ReleaseDate">
+                        <i class="bi bi-calendar-event"></i> Data de Lançamento
+                    </label>
+                    <input asp-for="ReleaseDate" type="date" style="color-scheme: dark;" />
+                    <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+                </div>
 
-                    @if (!ViewData.ModelState.IsValid)
-                    {
-                        <div asp-validation-summary="All" class="alert alert-danger border-0 rounded-3 shadow-sm mb-4 d-flex align-items-center gap-2 small">
-                            <i class="bi bi-exclamation-circle-fill fs-5"></i>
-                            <div>Por favor, corrija os erros abaixo antes de salvar.</div>
-                        </div>
-                    }
+                <!-- Descrição -->
+                <div class="input-group-custom mb-4">
+                    <label asp-for="Description">
+                        <i class="bi bi-justify-left"></i> Descrição / Sinopse
+                    </label>
+                    <!-- Herdando o estilo do input para o textarea ficar idêntico -->
+                    <textarea asp-for="Description" rows="4" placeholder="Conte um pouco sobre o jogo..." 
+                              style="width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; padding: 12px; border-radius: 8px; outline: none; transition: 0.3s;"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
 
-                    <div class="mb-3.5">
-                        <label asp-for="Title" class="form-label fw-semibold text-secondary small">
-                            <i class="bi bi-bookmark-fill me-1"></i> Título do Jogo
-                        </label>
-                        <input asp-for="Title" class="form-control form-control-lg rounded-3 fs-6 bg-light bg-opacity-50 border-light-subtle focus-ring focus-ring-primary" placeholder="Ex: Elden Ring" />
-                        <span asp-validation-for="Title" class="text-danger small mt-1 d-block"></span>
+                <!-- Seleção de Gêneros (Formato Checklist Minimalista) -->
+                <div class="mb-4 p-3 rounded-3" style="background: rgba(0, 0, 0, 0.15); border: 1px solid rgba(255, 255, 255, 0.05);">
+                    <label class="form-label fw-bold mb-3 d-block small text-uppercase" style="color: var(--text-muted); letter-spacing: 0.5px;">
+                        <i class="bi bi-tags me-1" style="color: var(--accent-color, #8a2be2);"></i> Selecione os Gêneros
+                    </label>
+                    
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var genre in ViewBag.Genres)
+                        {
+                            <div class="form-check p-0 m-0">
+                                <input type="checkbox" name="genreIds" id="genre_@genre.Value" value="@genre.Value" class="btn-check" />
+                                <label class="btn btn-sm rounded-pill px-3 py-1.5 custom-genre-tag text-nowrap text-white" for="genre_@genre.Value">
+                                    <i class="bi bi-plus-lg me-1 check-icon"></i> @genre.Text
+                                </label>
+                            </div>
+                        }
                     </div>
+                </div>
 
-                    <div class="mb-3.5">
-                        <label asp-for="ReleaseDate" class="form-label fw-semibold text-secondary small">
-                            <i class="bi bi-calendar-event me-1"></i> Data de Lançamento
-                        </label>
-                        <input asp-for="ReleaseDate" type="date" class="form-control form-control-lg rounded-3 fs-6 bg-light bg-opacity-50 border-light-subtle focus-ring focus-ring-primary" />
-                        <span asp-validation-for="ReleaseDate" class="text-danger small mt-1 d-block"></span>
-                    </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn-login">
+                        SALVAR GAME <i class="bi bi-check-lg"></i>
+                    </button>
+                </div>
 
-                    <div class="mb-4">
-                        <label asp-for="Description" class="form-label fw-semibold text-secondary small">
-                            <i class="bi bi-justify-left me-1"></i> Descrição / Sinopse
-                        </label>
-                        <textarea asp-for="Description" rows="4" class="form-control rounded-3 fs-6 bg-light bg-opacity-50 border-light-subtle focus-ring focus-ring-primary" placeholder="Conte um pouco sobre a história, mecânicas ou proposta do jogo..."></textarea>
-                        <span asp-validation-for="Description" class="text-danger small mt-1 d-block"></span>
-                    </div>
+            </form>
 
-                    <div class="mb-5 p-3 bg-light rounded-4 border border-light-subtle">
-                        <label class="form-label fw-bold text-dark mb-3 d-block small uppercase tracking-wider">
-                            <i class="bi bi-tags me-1 text-primary"></i> Selecione os Gêneros
-                        </label>
-                        
-                        <div class="d-flex flex-wrap gap-2">
-                            @foreach (var genre in ViewBag.Genres)
-                            {
-                                <div class="form-check p-0 m-0">
-                                    <input type="checkbox"
-                                           name="genreIds"
-                                           id="genre_@genre.Value"
-                                           value="@genre.Value"
-                                           class="btn-check" />
-                                           
-                                    <label class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1.5 fw-medium fs-7 text-nowrap" for="genre_@genre.Value">
-                                        <i class="bi bi-plus-lg me-1 check-icon"></i> @genre.Text
-                                    </label>
-                                </div>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light-subtle">
-                        <a asp-action="Index" class="btn btn-link text-secondary text-decoration-none fw-medium p-0 icon-link icon-link-hover">
-                            <i class="bi bi-arrow-left"></i> Voltar para a Lista
-                        </a>
-                        
-                        <button type="submit" class="btn btn-primary btn-lg rounded-3 px-4 py-2 fs-6 fw-semibold shadow-sm d-flex align-items-center gap-2">
-                            <i class="bi bi-cloud-arrow-up"></i> Salvar Game
-                        </button>
-                    </div>
-
-                </form>
-            </div>
         </div>
 
     </div>
 </div>
-
-<style>
-    .btn-check:checked + .btn-outline-secondary {
-        background-color: var(--bs-primary-bg-subtle) !important;
-        border-color: var(--bs-primary-border-subtle) !important;
-        color: var(--bs-primary-text-emphasis) !important;
-    }
-    .btn-check:checked + .btn-outline-secondary .check-icon::before {
-        content: "\f2eb" !important; /* Muda o ícone de + para um check do Bootstrap Icons */
-    }
-    .fs-7 { font-size: 0.85rem; }
-    .mb-3\.5 { mb-3.5: 1.25rem; margin-bottom: 1.25rem; }
-</style>

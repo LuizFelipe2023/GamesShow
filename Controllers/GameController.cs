@@ -5,6 +5,9 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace GamesShow.Controllers;
 
+using Microsoft.AspNetCore.Authorization;
+
+[Authorize]
 public class GameController : Controller
 {
     private readonly GameService _service;

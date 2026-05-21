@@ -5,87 +5,144 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - GamesShow</title>
-    
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
+
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/GamesShow.styles.css" asp-append-version="true" />
 </head>
 
-<body class="bg-light bg-opacity-50 d-flex flex-column min-vh-100">
-    <header>
-       
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom border-secondary border-opacity-25 shadow-sm mb-4 py-3">
-            <div class="container">
-             
-                <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-white" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-dpad-fill text-primary"></i> GamesShow
-                </a>
-                
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                   
-                    <ul class="navbar-nav flex-grow-1 gap-1 mt-2 mt-sm-0">
-                        <li class="nav-item">
-                            <a class="nav-link px-3 rounded-2 d-flex align-items-center gap-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active bg-primary bg-opacity-10 text-primary" : "")" 
-                               asp-area="" asp-controller="Home" asp-action="Index">
-                                <i class="bi bi-house-door"></i> Home
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link px-3 rounded-2 d-flex align-items-center gap-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Genre" ? "active bg-primary bg-opacity-10 text-primary" : "")" 
-                               asp-area="" asp-controller="Genre" asp-action="Index">
-                                <i class="bi bi-tags"></i> Gêneros
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link px-3 rounded-2 d-flex align-items-center gap-2 @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Game" ? "active bg-primary bg-opacity-10 text-primary" : "")" 
-                               asp-area="" asp-controller="Game" asp-action="Index">
-                                <i class="bi bi-controller"></i> Games
-                            </a>
-                        </li>
-                    </ul>
+<body class="d-flex flex-column min-vh-100" style="background-color: var(--bg-dark, #0d0d11); color: var(--text-color, #f4f4f6); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden;">
 
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link px-3 small opacity-75 @(ViewContext.RouteData.Values["Action"]?.ToString() == "Privacy" ? "active" : "")" 
-                               asp-area="" asp-controller="Home" asp-action="Privacy">
-                                <i class="bi bi-shield-lock"></i> Privacidade
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+<header>
+    <!-- Navbar fluida com desfoque de vidro (Glassmorphism) e borda de luz neon integrada -->
+    <nav class="navbar navbar-expand-md navbar-dark shadow-lg py-3 transition-all" 
+         style="background: rgba(15, 15, 22, 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(138, 43, 226, 0.2); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);">
 
-    <div class="container flex-grow-1">
-        <main role="main" class="pb-5">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted bg-white py-3 mt-auto shadow-sm">
         <div class="container">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
-                <span>&copy; 2026 - <strong class="text-dark">GamesShow</strong>. Todos os direitos reservados.</span>
-                <div class="d-flex gap-3">
-                    <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-muted text-decoration-none hover-primary">Política de Privacidade</a>
-                </div>
+            <!-- Brand com logo icônico e brilho sutil -->
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-white"
+               asp-controller="Home" asp-action="Index" 
+               style="letter-spacing: 0.8px; font-size: 1.35rem; transition: transform 0.2s;"
+               onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                <i class="bi bi-dpad-fill" style="color: var(--primary-color, #8a2be2); filter: drop-shadow(0 0 8px rgba(138, 43, 226, 0.6));"></i> 
+                <span>Games<span style="color: var(--primary-color, #8a2be2);">Show</span></span>
+            </a>
+
+            <!-- Botão Hamburguer customizado para Mobile -->
+            <button class="navbar-toggler border-0 shadow-none px-2" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(100%);"></span>
+            </button>
+
+            <div class="navbar-collapse collapse">
+                <!-- Links de Navegação Esquerda -->
+                <ul class="navbar-nav me-auto gap-1 mt-3 mt-md-0 header-nav-links">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-2 rounded-3 d-flex align-items-center gap-2 fw-medium transition-all @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "nav-active" : "text-white-50")"
+                           asp-controller="Home" asp-action="Index">
+                            <i class="bi bi-house-door"></i> Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-2 rounded-3 d-flex align-items-center gap-2 fw-medium transition-all @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Genre" ? "nav-active" : "text-white-50")"
+                           asp-controller="Genre" asp-action="Index">
+                            <i class="bi bi-tags"></i> Gêneros
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 py-2 rounded-3 d-flex align-items-center gap-2 fw-medium transition-all @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Game" ? "nav-active" : "text-white-50")"
+                           asp-controller="Game" asp-action="Index">
+                            <i class="bi bi-controller"></i> Games
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Sessão de Usuário Direita -->
+                <ul class="navbar-nav ms-auto align-items-center gap-3 mt-3 mt-md-0">
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item">
+                            <div class="px-3 py-1.5 rounded-pill d-flex align-items-center gap-2 small border" 
+                                 style="color: #4edf7a; background: rgba(78, 223, 122, 0.06); border-color: rgba(78, 223, 122, 0.2) !important;">
+                                <span class="d-inline-block rounded-circle" style="width: 7px; height: 7px; background: #4edf7a; box-shadow: 0 0 6px #4edf7a;"></span>
+                                <span class="fw-semibold">@User.Identity.Name</span>
+                            </div>
+                        </li>
+
+                        <li class="nav-item w-100 text-center text-md-start">
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm px-3 py-2 rounded-3 fw-medium w-100 transition-all text-danger logout-btn"
+                                        style="background: rgba(255, 74, 90, 0.05); border: 1px solid rgba(255, 74, 90, 0.15);">
+                                    <i class="bi bi-box-arrow-right me-1"></i> Sair
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item w-100 text-center">
+                            <a class="btn btn-sm px-3 py-2 rounded-3 fw-medium text-white-50 text-decoration-none d-block transition-all login-btn"
+                               asp-controller="Account" asp-action="Login"
+                               style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+                            </a>
+                        </li>
+
+                        <li class="nav-item w-100 text-center">
+                            <a class="btn btn-sm px-3 py-2 rounded-3 fw-medium text-white text-decoration-none d-block shadow-sm register-btn"
+                               asp-controller="Account" asp-action="Register"
+                               style="background: linear-gradient(135deg, var(--primary-color, #8a2be2), #6a1b9a); border: none; box-shadow: 0 4px 12px rgba(138, 43, 226, 0.25) !important;">
+                                <i class="bi bi-person-plus me-1"></i> Registrar
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
             </div>
         </div>
-    </footer>
+    </nav>
+</header>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+<!-- Área do Conteúdo Principal Dinâmico -->
+<div class="container flex-grow-1 my-4">
+    <main role="main">
+        @RenderBody()
+    </main>
+</div>
+
+<!-- Rodapé Espacial Escuro e polido -->
+<footer class="border-top footer mt-auto py-3.5" 
+        style="background: #09090d; border-color: rgba(255,255,255,0.04) !important; box-shadow: 0 -4px 20px rgba(0,0,0,0.2);">
+    <div class="container">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 small">
+            <div class="text-center text-sm-start" style="color: var(--text-muted, #8e92a1);">
+                &copy; 2026 — <strong class="text-white-50 fw-semibold">GamesShow</strong>. Todos os direitos reservados.
+            </div>
+
+            <div class="d-flex gap-4">
+                <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none footer-link" style="color: var(--text-muted, #8e92a1); transition: all 0.2s;">
+                    Termos & Privacidade
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/css/layout.css" asp-append-version="true">
+
+@await RenderSectionAsync("Scripts", required: false)
+
+
 </body>
-
 </html>

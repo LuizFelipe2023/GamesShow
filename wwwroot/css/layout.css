@@ -1,0 +1,44 @@
+ /* Transição geral suave */
+ .transition-all {
+     transition: all 0.2s ease-in-out !important;
+ }
+
+ /* Links comuns da navbar */
+ .header-nav-links .nav-link:hover {
+     color: #ffffff !important;
+     background: rgba(255, 255, 255, 0.04);
+ }
+
+ /* Aba Ativa (Controlador Atual) */
+ .nav-active {
+     background: rgba(138, 43, 226, 0.12) !important;
+     color: #ffffff !important;
+     border: 1px solid rgba(138, 43, 226, 0.35) !important;
+     box-shadow: inset 0 0 8px rgba(138, 43, 226, 0.1);
+ }
+
+ /* Botão Login Hover */
+ .login-btn:hover {
+     background: rgba(255, 255, 255, 0.06) !important;
+     color: #ffffff !important;
+     border-color: rgba(255, 255, 255, 0.15) !important;
+ }
+
+ /* Botão Registrar Hover */
+ .register-btn:hover {
+     filter: brightness(1.15);
+     box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4) !important;
+ }
+
+ /* Botão Logout Hover */
+ .logout-btn:hover {
+     background: rgba(255, 74, 90, 0.12) !important;
+     border-color: rgba(255, 74, 90, 0.3) !important;
+     color: #ff4a5a !important;
+ }
+
+ /* Links do Footer */
+ .footer-link:hover {
+     color: #ffffff !important;
+     text-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+ }

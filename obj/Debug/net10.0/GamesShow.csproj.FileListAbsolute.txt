@@ -214,3 +214,7 @@ C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\refint\GamesShow.dll
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\GamesShow.pdb
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\GamesShow.genruntimeconfig.cache
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\ref\GamesShow.dll
+C:\Users\luiz.neves\Desktop\C#\GamesShow\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\GamesShow.sourcelink.json
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\u5en1qlrgu-{0}-7z0540uuiy-7z0540uuiy.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\721jnu27jx-{0}-p3kb1vc01k-p3kb1vc01k.gz
