@@ -139,7 +139,6 @@ C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\rjsmcshtml.dswa.cache
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\scopedcss\bundle\GamesShow.styles.css
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\scopedcss\projectbundle\GamesShow.bundle.scp.css
-C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\82ktj72tza-{0}-b9sayid5wm-b9sayid5wm.gz
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\jyhu7vuxsk-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\fediooiooy-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\5qmzx36qr7-{0}-m63nr5e1wm-m63nr5e1wm.gz
@@ -218,3 +217,11 @@ C:\Users\luiz.neves\Desktop\C#\GamesShow\bin\Debug\net10.0\Microsoft.AspNetCore.
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\GamesShow.sourcelink.json
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\u5en1qlrgu-{0}-7z0540uuiy-7z0540uuiy.gz
 C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\721jnu27jx-{0}-p3kb1vc01k-p3kb1vc01k.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\e28b69fvu5-{0}-u77m2o8zzy-u77m2o8zzy.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\5j2ml6foby-{0}-cw2xry32eu-cw2xry32eu.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\njtbh9t9ab-{0}-viepxtfc80-viepxtfc80.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\omxzoks8vk-{0}-o1o13a6vjx-o1o13a6vjx.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\82ktj72tza-{0}-b9sayid5wm-b9sayid5wm.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\d79c2cp4jh-{0}-i9mel9280w-i9mel9280w.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\hus11m8dy3-{0}-igvzvstzdc-igvzvstzdc.gz
+C:\Users\luiz.neves\Desktop\C#\GamesShow\obj\Debug\net10.0\compressed\gehyc5xjzp-{0}-ymwthq7wa3-ymwthq7wa3.gz

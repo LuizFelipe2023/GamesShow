@@ -4,12 +4,11 @@
     ViewData["Title"] = "Gêneros";
 }
 
-<!-- Link para o mesmo arquivo CSS para reaproveitar as variáveis neon -->
 <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/table.css" asp-append-version="true">
 
 <div class="container py-4">
 
-    <!-- Mensagem de Sucesso Estilizada -->
     @if (TempData["SuccessMessage"] != null)
     {
         <div class="alert border-0 shadow-sm d-flex align-items-center justify-content-between p-3 mb-4 alert-dismissible fade show text-white" 
@@ -34,10 +33,11 @@
         </a>
     </div>
 
-
-    <div class="login-card p-0 overflow-hidden" style="max-width: 100%; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);">
+    @* Alterado de p-0 para p-4 para que o estilo do table.css (filtros e paginação) tenha o espaçamento correto *@
+    <div class="login-card p-4 overflow-hidden" style="max-width: 100%; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);">
         <div class="table-responsive">
-            <table class="table align-middle mb-0 text-white" style="--bs-table-bg: transparent; --bs-table-hover-bg: rgba(255, 255, 255, 0.03);">
+            @* Adicionado width: 100% para garantir o alinhamento correto dos componentes do DataTables *@
+            <table class="table align-middle mb-0 text-white" style="--bs-table-bg: transparent; --bs-table-hover-bg: rgba(255, 255, 255, 0.03); width: 100%;" id="genresTable">
                 <thead>
                     <tr style="border-bottom: 2px solid rgba(138, 43, 226, 0.3);">
                         <th class="ps-4 py-3 text-white fw-bold" width="120">ID</th>
@@ -84,4 +84,7 @@
         </div>
     </div>
 
+    @section Scripts {
+        <script src="~/js/tables/genreTable.js" asp-append-version="true"></script>
+    }
 </div>
